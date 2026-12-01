@@ -12,7 +12,6 @@
 body {
   font-family: "Roboto", "Segoe UI", Arial, sans-serif;
 
-  background: #f2f4f7;
   line-height: 1.5;
 }
 
@@ -527,6 +526,192 @@ burger.addEventListener("click", function () {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+    .work-section {
+      width: 100%;
+      background: linear-gradient(180deg, #07365a 50%, #062c4b 100%);
+      color: #ffffff;
+      padding: 30px 16px;
+    }
+    
+    .work-inner {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .work-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .work-header h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    
+    .work-header p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #ffffff;
+    }
+    
+    .work-header .key {
+      color: #7cc4f5;
+      font-weight: 600;
+    }
+    
+    /* Image grid: 1 column on mobile */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    
+    .work-item {
+      width: 100%;
+      /* Image shape: change this to resize the pictures (e.g. 4 / 3 or 1 / 1) */
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #123d66;
+    }
+    
+    .work-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .work-btn-wrap {
+      text-align: center;
+      margin-top: 32px;
+    }
+    
+    .work-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 28px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0a2a4a;
+      background: #7cc4f5;
+      border: 2px solid #7cc4f5;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    
+    .work-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.25s ease;
+    }
+    
+    .work-btn:hover {
+      background: transparent;
+      color: #7cc4f5;
+    }
+    
+    .work-btn:hover svg {
+      transform: translateX(4px);
+    }
+    
+    /* Tablet: 2 columns */
+    @media (min-width: 640px) {
+      .work-section {
+        padding: 60px 20px;
+      }
+    
+      .work-header h2 {
+        font-size: 30px;
+      }
+    
+      .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
+        gap: 16px;
+      }
+    }
+    
+    /* Desktop: 4 in one row */
+    @media (min-width: 992px) {
+      .work-section {
+        padding: 40px 20px;
+      }
+    
+      .work-header h2 {
+        font-size: 32px;
+      }
+    
+      .work-header p {
+        font-size: 17px;
+      }
+    
+      .work-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    
+      .work-item {
+        aspect-ratio: 4 / 3;
+      }
+    }
+    </style>
+    
+    
+    <section class="work-section">
+      <div class="work-inner">
+    
+        <div class="work-header">
+          <h2>Cooling Projects We've Delivered</h2>
+          <p>See all our <span class="key">completed work</span> in Gauteng below</p>
+        </div>
+    
+        <div class="work-grid">
+          <div class="work-item"><img src="storagew.webp" alt="Completed project 1" loading="lazy"></div>
+          <div class="work-item"><img src="storagew.webp" alt="Completed project 2" loading="lazy"></div>
+          <div class="work-item"><img src="storagew.webp" alt="Completed project 3" loading="lazy"></div>
+          <div class="work-item"><img src="storagew.webp" alt="Completed project 4" loading="lazy"></div>
+        </div>
+    
+        <div class="work-btn-wrap">
+          <a href="#" class="work-btn">
+            View All
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+    
+      </div>
+    </section>
 
 
 </body>
