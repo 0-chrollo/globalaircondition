@@ -180,17 +180,43 @@ a { text-decoration: none; color: inherit; }
 
 .mobile-menu a:hover { background: #f2f7fb; }
 
-/* HERO (solid, short, button only) */
+/* HERO (short, image, left aligned) */
 .page-hero {
-  background: #062c4b;
-  padding: 28px 0;
+  position: relative;
+  min-height: 20vh;
+  display: flex;
+  align-items: center;
+  background-color: #031323;
+  background-image: url("storagew.webp");
+  background-size: cover;
+  background-position: center;
+  padding: 24px 0;
+  color: #ffffff;
+  border-bottom: #074d82 10px solid;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 19, 32, 0.784);
 }
 
 .page-hero-inner {
+  position: relative;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 10px;
   text-align: left;
+}
+
+.page-hero h1 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .page-hero .btn {
@@ -199,7 +225,7 @@ a { text-decoration: none; color: inherit; }
   justify-content: center;
   padding: 12px 28px;
   border-radius: 999px;
-  background: #0f8cc4;
+  background: #074370;
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -219,7 +245,8 @@ a { text-decoration: none; color: inherit; }
   .logo img { height: 44px; }
   .logo-title { font-size: 15px; }
 
-  .page-hero { padding: 36px 0; }
+  .page-hero { padding: 32px 0; }
+  .page-hero h1 { font-size: 34px; }
 }
 </style>
 </head>
@@ -240,9 +267,9 @@ a { text-decoration: none; color: inherit; }
     </a>
 
     <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Installations</a></li>
-        <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Installations</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
 
     <a href="tel:0785225340" class="nav-cta">078 522 5340</a>
@@ -261,7 +288,8 @@ a { text-decoration: none; color: inherit; }
 
 <section class="page-hero">
   <div class="page-hero-inner">
-    <a href="#" class="btn">Get a Quote</a>
+    <h1>Completed Installations of Aircons in Gauteng</h1>
+    <a href="contact.html" class="btn">Get a Quote</a>
   </div>
 </section>
 
@@ -541,7 +569,7 @@ burger.addEventListener("click", function () {
             <div class="image-view-item"><img src="images/gb18.webp" alt="Gallery Image 17" loading="lazy"></div>
             <div class="image-view-item"><img src="images/gb19.webp" alt="Gallery Image 18" loading="lazy"></div>
             <div class="image-view-item"><img src="images/gb20.webp" alt="Gallery Image 18" loading="lazy"></div>
-            <div class="image-view-item"><img src="images//gb21.jpg" alt="Gallery Image 18" loading="lazy"></div>
+            <div class="image-view-item"><img src="images/gb21.jpg" alt="Gallery Image 18" loading="lazy"></div>
 
 
         </div>
