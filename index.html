@@ -75,7 +75,7 @@ a { text-decoration: none; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 55px;
+  min-height: 60px;
 }
 
 .logo {
@@ -755,11 +755,6 @@ burger.addEventListener("click", function () {
 
 
 
-
-
-
-
-
   <!-- Bottom Section -->
   <section class="bottom-section">
     <h2>Ready to Take the Next Step and get an affoordable installation?</h2>
@@ -814,14 +809,153 @@ burger.addEventListener("click", function () {
         color: #222;
       }
 
-
-
-
-
-
-
-
   </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+    .fixed-widgets {
+
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fixed-widgets a {
+      position: relative;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 26px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .fixed-widgets a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .fixed-widgets .fw-call {
+      background: #074f83;
+      font-size: 22px;
+    }
+
+    .fixed-widgets .fw-whatsapp {
+      background: #25d366;
+    }
+
+    /* Soft pulse on the WhatsApp button */
+    .fixed-widgets .fw-whatsapp::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #25d366;
+      z-index: -1;
+      animation: fw-pulse 2s ease-out infinite;
+    }
+
+    @keyframes fw-pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .fixed-widgets {
+        right: 24px;
+        bottom: 24px;
+      }
+
+      .fixed-widgets a {
+        width: 58px;
+        height: 58px;
+        font-size: 30px;
+      }
+
+      .fixed-widgets .fw-call {
+        font-size: 24px;
+      }
+    }
+</style>
+
+<div class="fixed-widgets">
+  <a href="tel:+27600000000" class="fw-call" aria-label="Call us">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+  <a href="https://wa.me/27600000000?text=Hi%2C%20I%27d%20like%20to%20make%20an%20enquiry" class="fw-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
