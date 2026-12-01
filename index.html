@@ -11,7 +11,7 @@
 
 body {
   font-family: "Roboto", "Segoe UI", Arial, sans-serif;
-  color: #ffffff;
+
   background: #f2f4f7;
   line-height: 1.5;
 }
@@ -22,6 +22,7 @@ a { text-decoration: none; color: inherit; }
 .topbar {
     background: linear-gradient(180deg, #074370 0%, #062c4b 100%);
   padding: 8px 10px;
+  color:white;
 }
 
 .topbar-inner {
@@ -182,6 +183,7 @@ a { text-decoration: none; color: inherit; }
 
 /* HERO */
 .hero {
+    color:white;
   position: relative;
   background-color: #031323;
   background-image: url("storagew.webp");
@@ -206,7 +208,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .hero-text h1 {
-  font-size: 34px;
+  font-size: 30px;
   line-height: 1.25;
   font-weight: 700;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
@@ -414,6 +416,118 @@ burger.addEventListener("click", function () {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+
+.about-section {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.about-item h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #13629b;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.about-item p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555555;
+}
+
+.about-item .key {
+  color: #13629b;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .about-section {
+    padding: 50px 24px;
+  }
+
+  .about-item h2 {
+    font-size: 26px;
+  }
+}
+
+/* Desktop: 3 columns in one row */
+@media (min-width: 992px) {
+  .about-section {
+    padding: 60px 24px;
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .about-item h2 {
+    font-size: 28px;
+  }
+
+  .about-item p {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+
+<section class="about-section">
+  <div class="about-grid">
+
+    <div class="about-item">
+      <h2>Our Story</h2>
+      <p>Founded by experienced and qualified technicians, RE Air Tech and Projects was built to provide <span class="key">reliable and affordable</span> cooling solutions. Over the years, we have successfully completed projects ranging from household air conditioning to commercial cold rooms and industrial chiller systems.</p>
+    </div>
+
+    <div class="about-item">
+      <h2>Our Mission</h2>
+      <p>Our mission is to deliver professional, energy-efficient, and long-lasting refrigeration and air conditioning solutions. We focus on <span class="key">quality workmanship</span>, honest service, and fast turnaround times to ensure every client gets dependable performance from their cooling systems.</p>
+    </div>
+
+    <div class="about-item">
+      <h2>Our Vision</h2>
+      <p>We aim to become one of <span class="key">South Africa’s leading</span> cooling and mechanical service providers by offering innovative solutions, reliable installations, and exceptional customer support for residential, commercial, and industrial clients.</p>
+    </div>
+
+  </div>
+</section>
 
 
 
