@@ -397,7 +397,7 @@ a { text-decoration: none; color: inherit; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
         083 519 4814
       </a>
-      <a href="#" class="btn btn-outline">Book Online</a>
+      <a href="contact.html" class="btn btn-outline">Book Online</a>
     </div>
   </div>
 </section>
@@ -415,6 +415,293 @@ burger.addEventListener("click", function () {
 </script>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  /* ===== SECTION ===== */
+  .pr-section { 
+      background: linear-gradient(90deg, #063e69 20%, #05223a 70%);
+       padding: 60px 20px;
+       }
+  .pr-section * { box-sizing: border-box; }
+  .pr-top { text-align: center; max-width: 700px; margin: 0 auto 30px; }
+  .pr-top h2 { font-family: Georgia, serif; font-size: 30px; color: #deeaf5; margin: 0 0 12px; }
+  .pr-top p { color: #bbbbbb; line-height: 1.7; margin: 0; }
+
+  /* ===== SLIDER ===== */
+  .pr-slider { max-width: 1100px; margin: 0 auto; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 4px; padding: 12px 4px 24px; scrollbar-width: none; }
+  .pr-slider::-webkit-scrollbar { display: none; }
+
+  /* ===== CARD ===== */
+  .pr-card { flex: 0 0 290px; scroll-snap-align: start; background: #fff; border: 1px solid #e9e3d6;  border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s; }
+  .pr-card:hover { transform: translateY(-4px); }
+
+  /* ===== CARD IMAGE (change height here) ===== */
+  .pr-img { position: relative; height: 180px; background: #e0f0ff; padding: 10px; }
+  .pr-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .pr-badge { position: absolute; top: 10px; left: 10px; z-index: 1; background: #035899; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+
+  /* ===== CARD TEXT ===== */
+  .pr-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .pr-brand { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #414141; margin: 0 0 2px; }
+  .pr-body h3 { font-family: Georgia, serif; font-size: 20px; color: #06518e; margin: 0 0 12px; }
+  .pr-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #333; margin: 0 0 6px; }
+
+  /* ===== SIZE BUTTONS ===== */
+  .pr-sizes { display: flex; gap: 5px; margin-bottom: 14px; }
+  .pr-sizes button { flex: 1; padding: 7px 0; border: 1px solid #d9d2c3; background: #fff; color: #062c4b; font-size: 12px; font-weight: 600; border-radius: 9px; cursor: pointer; }
+  .pr-sizes button.on { background: #065a9f; border-color: #074171; color: #fff; }
+
+  /* ===== PRICE AND ORDER ===== */
+  .pr-bottom { margin-top: auto; border-top: 1px solid #eee8db; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pr-price { font-family: Georgia, serif; font-size: 24px; font-weight: 700; color: #094a7f; margin: 0; }
+  .pr-note { font-size: 11px; color: #8a8578; margin: 2px 0 0; }
+  .pr-order { display: flex; align-items: center; gap: 7px; background: #035090; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; padding: 9px 14px; border-radius: 5px; }
+  .pr-order:hover { background: #0a5a96; }
+  .pr-order svg { width: 15px; height: 15px; fill: #fff; }
+
+  /* ===== OTHER BRANDS CARD ===== */
+  .pr-custom { background: #024205; border-color: #062c4b; }
+  .pr-custom .pr-body { justify-content: center; padding: 24px 22px; }
+  .pr-custom .pr-brand { color: #1776eb; }
+  .pr-custom h3 { color: #ffffff; font-size: 22px; }
+  .pr-custom .pr-text { color: #d6dde6; font-size: 14px; line-height: 1.6; margin: 0 0 20px; }
+  .pr-custom .pr-order { background: #044c78; align-self: flex-start; }
+  .pr-custom .pr-order:hover { background: #a07d3b; }
+
+  /* ===== PROGRESS BAR AND ARROWS (arrows are desktop only) ===== */
+  .pr-controls { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 22px; }
+  .pr-progress { flex: 1; height: 5px; background: #00b22fad; border-radius: 3px; position: relative; }
+  .pr-bar { position: absolute; top: 0; left: 0; height: 100%; width: 30%; background: #ffffff; border-radius: 3px; }
+  .pr-arrows { display: flex; gap: 8px; }
+  .pr-arrows button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #062c4b; background: none; color: #062c4b; font-size: 22px; line-height: 1; cursor: pointer; }
+  .pr-arrows button:disabled { opacity: 0.3; cursor: default; }
+
+  /* ===== INCLUDED BOX ===== */
+  .pr-info { max-width: 1100px; margin: 36px auto 0; background: #fff; border: 1px solid #e9e3d6; border-radius: 7px; padding: 22px 28px; display: flex; gap: 30px; }
+  .pr-info div { flex: 1; }
+  .pr-info h4 { font-family: Georgia, serif; font-size: 16px; color: #062c4b; margin: 0 0 6px; }
+  .pr-info p { font-size: 14px; line-height: 1.6; color: #5b5648; margin: 0; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .pr-section { padding: 40px 0 40px 16px; }
+    .pr-top { padding-right: 16px; }
+    .pr-top h2 { font-size: 22px; }
+    .pr-slider { gap: 14px; padding-right: 16px; }
+    .pr-card { flex: 0 0 78%; }
+    .pr-controls { padding-right: 16px; }
+    .pr-arrows { display: none; }
+    .pr-info { flex-direction: column; gap: 18px; margin-right: 16px; }
+  }
+</style>
+
+<section class="pr-section" id="products">
+
+  <div class="pr-top">
+    <h2>Aircon Prices and Installation in Gauteng</h2>
+    <p>Browse our Jet Air range, pick the size that suits your space and order on WhatsApp. Every price includes supply and installation, with no extra travelling fee anywhere in Gauteng.</p>
+  </div>
+
+  <div class="pr-slider">
+
+    <!-- CARD 1: NON-INVERTER -->
+    <article class="pr-card" data-name="Jet Air Non-Inverter (Fixed Speed)">
+      <div class="pr-img">
+        <span class="pr-badge">Fixed Speed</span>
+        <img src="noninve.jpeg" alt="Jet Air non-inverter air conditioner">
+      </div>
+      <div class="pr-body">
+        <p class="pr-brand">Jet Air</p>
+        <h3>Non-Inverter</h3>
+        <p class="pr-label">Size (BTU)</p>
+        <div class="pr-sizes">
+          <button class="on" data-size="9000" data-price="7999">9,000</button>
+          <button data-size="12000" data-price="8999">12,000</button>
+          <button data-size="18000" data-price="11999">18,000</button>
+        </div>
+        <div class="pr-bottom">
+          <div>
+            <p class="pr-price">R7,999</p>
+            <p class="pr-note">Installed price</p>
+          </div>
+          <a class="pr-order" href="#" target="_blank" rel="noopener">Order now</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 2: INVERTER WI-FI 5 YEAR -->
+    <article class="pr-card" data-name="Jet Air Inverter with Wi-Fi (5 Year Warranty)">
+      <div class="pr-img">
+        <span class="pr-badge">5 Year Warranty</span>
+        <img src="jetinvwifi.jpeg" alt="Jet Air inverter air conditioner with Wi-Fi">
+      </div>
+      <div class="pr-body">
+        <p class="pr-brand">Jet Air</p>
+        <h3>Inverter with Wi-Fi</h3>
+        <p class="pr-label">Size (BTU)</p>
+        <div class="pr-sizes">
+          <button class="on" data-size="9000" data-price="9999">9,000</button>
+          <button data-size="12000" data-price="10499">12,000</button>
+          <button data-size="18000" data-price="12999">18,000</button>
+          <button data-size="24000" data-price="18999">24,000</button>
+        </div>
+        <div class="pr-bottom">
+          <div>
+            <p class="pr-price">R9,999</p>
+            <p class="pr-note">Installed price</p>
+          </div>
+          <a class="pr-order" href="#" target="_blank" rel="noopener">Order now</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 3: INVERTER WI-FI 10 YEAR -->
+    <article class="pr-card" data-name="Jet Air Inverter with Wi-Fi (10 Year Warranty)">
+      <div class="pr-img">
+        <span class="pr-badge">10 Year Warranty</span>
+        <img src="jetinvwifi.jpeg" alt="Jet Air inverter air conditioner with Wi-Fi and 10 year warranty">
+      </div>
+      <div class="pr-body">
+        <p class="pr-brand">Jet Air</p>
+        <h3>Inverter with Wi-Fi</h3>
+        <p class="pr-label">Size (BTU)</p>
+        <div class="pr-sizes">
+          <button class="on" data-size="9000" data-price="10499">9,000</button>
+          <button data-size="12000" data-price="11499">12,000</button>
+          <button data-size="18000" data-price="14999">18,000</button>
+          <button data-size="24000" data-price="19999">24,000</button>
+        </div>
+        <div class="pr-bottom">
+          <div>
+            <p class="pr-price">R10,499</p>
+            <p class="pr-note">Installed price</p>
+          </div>
+          <a class="pr-order" href="#" target="_blank" rel="noopener">Order now</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 4: OTHER BRANDS -->
+    <article class="pr-card pr-custom">
+      <div class="pr-body">
+        <p class="pr-brand">Other brands</p>
+        <h3>Need a different brand or size?</h3>
+        <p class="pr-text">We can arrange other aircon brands and sizes for you. Tell us what you are looking for and we will send you a quote.</p>
+        <a class="pr-order" href="https://wa.me/27835194814?text=Hi%20Global%20Air-Condition%2C%20I%20am%20looking%20for%20a%20different%20aircon%20brand%20or%20size.%20Can%20you%20help%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="pr-controls">
+    <div class="pr-progress"><div class="pr-bar"></div></div>
+    <div class="pr-arrows">
+      <button class="pr-prev" type="button" aria-label="Previous">&#8249;</button>
+      <button class="pr-next" type="button" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="pr-info">
+    <div>
+      <h4>Supply and installation</h4>
+      <p>Every price includes the unit and a standard back to back installation.</p>
+    </div>
+    <div>
+      <h4>Piping and cable</h4>
+      <p>3 meter piping, 3 meter communication cable and brackets are supplied for a standard back to back installation.</p>
+    </div>
+    <div>
+      <h4>Extra meters</h4>
+      <p>If you need more piping or cable, extras are charged at R300 per meter.</p>
+    </div>
+  </div>
+
+</section>
+
+<script>
+  (function () {
+    var phone = '27835194814';
+    var icon = '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+
+    var slider = document.querySelector('.pr-slider');
+    var prev = document.querySelector('.pr-prev');
+    var next = document.querySelector('.pr-next');
+
+    function commas(n) {
+      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    // Select a size: updates price and WhatsApp link
+    function pick(btn) {
+      var card = btn.closest('.pr-card');
+      var buttons = card.querySelectorAll('.pr-sizes button');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('on');
+      btn.classList.add('on');
+
+      var size = btn.getAttribute('data-size');
+      var price = btn.getAttribute('data-price');
+      var message = 'Hi Global Air-Condition, I would like to order the ' + card.getAttribute('data-name') +
+        ', ' + commas(size) + ' BTU, R' + commas(price) + ' (supply and installation). Please contact me.';
+
+      card.querySelector('.pr-price').textContent = 'R' + commas(price);
+      card.querySelector('.pr-order').href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+    }
+
+    // Add the WhatsApp icon to every order button and set the first size
+    var cards = document.querySelectorAll('.pr-card');
+    for (var c = 0; c < cards.length; c++) {
+      cards[c].querySelector('.pr-order').insertAdjacentHTML('afterbegin', icon);
+      var first = cards[c].querySelector('.pr-sizes button.on');
+      if (first) pick(first);
+    }
+
+    slider.addEventListener('click', function (e) {
+      if (e.target.matches('.pr-sizes button')) pick(e.target);
+    });
+
+    // Progress bar and arrows
+    var bar = document.querySelector('.pr-bar');
+
+    function arrows() {
+      var max = slider.scrollWidth - slider.clientWidth;
+      var width = (slider.clientWidth / slider.scrollWidth) * 100;
+      bar.style.width = width + '%';
+      bar.style.left = (max > 0 ? (slider.scrollLeft / max) * (100 - width) : 0) + '%';
+      prev.disabled = slider.scrollLeft <= 6;
+      next.disabled = slider.scrollLeft >= max - 6;
+    }
+
+    function slide(direction) {
+      var width = slider.querySelector('.pr-card').offsetWidth + 20;
+      slider.scrollBy({ left: direction * width, behavior: 'smooth' });
+    }
+
+    prev.addEventListener('click', function () { slide(-1); });
+    next.addEventListener('click', function () { slide(1); });
+    slider.addEventListener('scroll', arrows);
+    window.addEventListener('resize', arrows);
+    arrows();
+  })();
+</script>
 
 
 
